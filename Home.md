@@ -1,1 +1,1 @@
-Welcome to the web13-boostcamp wiki!
+[[🔖팀 소개]]
