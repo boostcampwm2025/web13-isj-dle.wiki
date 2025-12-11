@@ -43,7 +43,7 @@
 
 팀 성장 목표 문서화 → 링크로 첨부
 
-프로젝트 목표 문서화 → 링크로 첨부
+[프로젝트 목표 문서화](https://github.com/boostcampwm2025/web13-boostcamp/wiki/%F0%9F%8E%AF-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%AA%A9%ED%91%9C)
 
 ### 컨벤션 정하기
 
