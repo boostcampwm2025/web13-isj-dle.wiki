@@ -1,7 +1,7 @@
 ### 참고 자료
 
 <details>
-<summary>✍🏻기획서</summary>
+<summary>✍🏻 기획서</summary>
 
 # I. 서비스 목적과 기능
 
@@ -188,7 +188,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>🥅팀 성장 목표</summary>
+<summary>🥅 팀 성장 목표</summary>
 
 ## **프로젝트에 대한 태도**
 
@@ -230,7 +230,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>🎯프로젝트 목표</summary>
+<summary>🎯 프로젝트 목표</summary>
 
 ## **직관적인 사용성 제공**
 
