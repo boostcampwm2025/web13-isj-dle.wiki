@@ -1,5 +1,3 @@
-# Moyo 서비스 시니어 리뷰어 피드백 정리
-
 <details>
 <summary>시니어 리뷰어 피드백 사전 자료</summary>
 
