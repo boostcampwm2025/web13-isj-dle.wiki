@@ -13,8 +13,10 @@
 * [[✍🏻 기획서]]
 * [[📑 Moyo(모여) ‐ 시니어 피드백]]
 
-## ✍🏻 학습 정리
-* [enum vs as const](https://github.com/boostcampwm2025/web13-isj-dle/wiki/Typescript%EC%9D%98-enum%EA%B3%BC-as-const)
+## 📒 학습 정리
+* [[Typescript의 enum과 as const]]
+* [[체비쇼프 거리 ‐ 아바타 바운더리 계산]]
+* [[컨벡스 헐 알고리즘 ‐ 아바타 바운더리 시각화]]
 
 ## 👥 데일리 회의록
 * [[Week1‐25.12.08]]
