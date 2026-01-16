@@ -14,6 +14,7 @@
 * [[📑 Moyo(모여) ‐ 시니어 피드백]]
 
 ## ✍🏻 학습 정리
+* [enum vs as const](https://github.com/boostcampwm2025/web13-isj-dle/wiki/Typescript%EC%9D%98-enum%EA%B3%BC-as-const)
 
 ## 👥 데일리 회의록
 * [[Week1‐25.12.08]]
