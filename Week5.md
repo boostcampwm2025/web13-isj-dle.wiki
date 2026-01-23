@@ -91,11 +91,14 @@
 
 - **이번 주 베스트 컷:**
     
-    ![image.png](attachment:772e7618-35a2-4fa0-9904-b28877433093:image.png)
+    
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/2afee95d-b9bd-4b17-9274-c896ca8e6a58" />
+
     
 - **웃긴 버그/이슈:**
     
-    ![image.png](attachment:2652be59-07b8-4362-8458-046078155e97:817a12f6-9d4f-4588-8760-46dbea847a4e.png)
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/cde29aac-9121-4386-8dee-d2c083573c7c" />
+
     
 - **예상치 못한 발견:**
     - 코드에디터 스크롤 가능하게 하니 MDN참고 문서가 가려짐
