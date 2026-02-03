@@ -25,7 +25,7 @@
 * [[Prometheus & Grafana 모니터링 시스템]]
 
 ### 부하 테스트
-* [[artillery와 k6 사용해보기]]
+* [[artillery와 k6 도입 배경]]
 
 ## 👥 데일리 회의록
 * [[Week1‐25.12.08]]
