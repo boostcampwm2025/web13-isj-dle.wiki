@@ -15,6 +15,7 @@
 * [[🐲 Moyo 사용성 테스트 후기 정리]]
 
 ## 📒 학습 정리
+### Typescript
 * [[Typescript의 enum과 as const]]
 
 ### 바운더리 계산 알고리즘
