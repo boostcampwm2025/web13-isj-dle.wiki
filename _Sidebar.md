@@ -18,12 +18,12 @@
 ### Typescript
 * [[Typescript의 enum과 as const]]
 
+### 모니터링
+* [[Prometheus & Grafana 모니터링 시스템]]
+
 ### 바운더리 계산 알고리즘
 * [[체비쇼프 거리 ‐ 아바타 바운더리 계산]]
 * [[컨벡스 헐 알고리즘 ‐ 아바타 바운더리 시각화]]
-
-### 모니터링
-* [[Prometheus & Grafana 모니터링 시스템]]
 
 ### 부하 테스트
 * [[artillery와 k6 도입 배경]]
