@@ -17,6 +17,7 @@
 ## 📒 학습 정리
 ### 구현 연결 고리
 * [[window.close()]]
+* [[이미지 로딩 최적화]]
 
 ### Typescript
 * [[Typescript의 enum과 as const]]
