@@ -15,6 +15,9 @@
 * [[🐲 Moyo 사용성 테스트 후기 정리]]
 
 ## 📒 학습 정리
+### 구현 연결 고리
+* [[window.close()]]
+
 ### Typescript
 * [[Typescript의 enum과 as const]]
 
