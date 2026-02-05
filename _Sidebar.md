@@ -18,7 +18,7 @@
 ### 구현 연결 고리
 * [[window.close()]]
 * [[이미지 로딩 최적화]]
-* [[webrtc 기본 옵션 및 useIsSpeaking과 useTrackVolume의 차이 - 화상회의 품질 개선]]
+* [[webrtc 기본 옵션 및 useIsSpeaking과 useTrackVolume의 차이]]
 
 ### Typescript
 * [[Typescript의 enum과 as const]]
