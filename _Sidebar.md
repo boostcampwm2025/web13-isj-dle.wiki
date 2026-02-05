@@ -30,12 +30,12 @@
 * [[부하 테스트 분석 보고서]]
 
 ## 👏🏻 주차별 데모 자료
-* [[2주차 데모자료]]
-* [[3주차 데모자료]]
-* [[4주차 데모자료]]
-* [[5주차 데모자료]]
-* [[6주차 데모자료]]
-* [[7주차 데모자료]]
+* [2주차 데모자료](https://gamma.app/docs/Moyo--9qwt4s91c8ovrm3)
+* [3주차 데모자료](https://drive.google.com/file/d/1i5HNTH6lh6ncrpsGwQ9p_ndU5W-MCfIP/view?usp=sharing)
+* [4주차 데모자료](https://drive.google.com/file/d/1sZC2tS6UwaYnyRMnnk1gNHDl5awUMTF1/view?usp=sharing)
+* [5주차 데모자료](https://drive.google.com/file/d/1CY02Dot0DzCo5bkFQox2neVPt6XSLnKW/view?usp=sharing)
+* [6주차 데모자료](https://drive.google.com/file/d/14chiNrH_XBa9bZbE8PQpoxWZ1UqLcK6u/view?usp=sharing)
+* [최종 데모자료]
 
 ## 👥 데일리 회의록
 * [[Week1‐25.12.08]]
