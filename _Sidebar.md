@@ -40,7 +40,7 @@
 * [4주차 데모자료](https://drive.google.com/file/d/1sZC2tS6UwaYnyRMnnk1gNHDl5awUMTF1/view?usp=sharing)
 * [5주차 데모자료](https://drive.google.com/file/d/1CY02Dot0DzCo5bkFQox2neVPt6XSLnKW/view?usp=sharing)
 * [6주차 데모자료](https://drive.google.com/file/d/14chiNrH_XBa9bZbE8PQpoxWZ1UqLcK6u/view?usp=sharing)
-* [Moyo 최종 발표](https://github.com/user-attachments/files/25110131/Moyo.pdf)
+* [Moyo 최종 발표](https://drive.google.com/file/d/1gIA17bKY6NgJWLfzL8FLyXNp8i1bX-nV/view?usp=sharing)
 
 ## 👥 데일리 회의록
 * [[Week1‐25.12.08]]
