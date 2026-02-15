@@ -19,6 +19,7 @@
 * [[window.close()]]
 * [[이미지 로딩 최적화]]
 * [[webrtc 기본 옵션 및 useIsSpeaking과 useTrackVolume의 차이]]
+* [[맵 초기 로딩 최적화]]
 
 ### Typescript
 * [[Typescript의 enum과 as const]]
