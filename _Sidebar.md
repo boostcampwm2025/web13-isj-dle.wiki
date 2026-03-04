@@ -35,6 +35,11 @@
 * [[artillery와 k6 도입 배경]]
 * [[부하 테스트 분석 보고서]]
 
+### 노크시스템 설계
+* [[노크 시스템 시퀀스 다이어그램 & 엣지케이스]]
+* [[노크 시스템 셀프 큐앤에이]]
+* [[TTL 도입에 대한 고민과정]]
+
 ## 👏🏻 주차별 데모 자료
 * [2주차 데모자료](https://drive.google.com/file/d/1LQ1P-vEqZn0Wx5ZghTap3nL29BXJRsD8/view?usp=sharing)
 * [3주차 데모자료](https://drive.google.com/file/d/1i5HNTH6lh6ncrpsGwQ9p_ndU5W-MCfIP/view?usp=sharing)
