@@ -40,6 +40,10 @@
 * [[노크 시스템 셀프 큐앤에이]]
 * [[TTL 도입에 대한 고민과정]]
 
+### FSD
+* [[FSD 정리]]
+
+
 ## 👏🏻 주차별 데모 자료
 * [2주차 데모자료](https://drive.google.com/file/d/1LQ1P-vEqZn0Wx5ZghTap3nL29BXJRsD8/view?usp=sharing)
 * [3주차 데모자료](https://drive.google.com/file/d/1i5HNTH6lh6ncrpsGwQ9p_ndU5W-MCfIP/view?usp=sharing)
