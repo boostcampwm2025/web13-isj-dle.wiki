@@ -114,4 +114,10 @@
 
 > “Moyo는 ‘회의 도구’가 아니라 ‘함께 있는 경험’을 제공하는 협업 플랫폼으로 인식되고 있다.”
 
+### 설문 응답 엑셀
+
+https://docs.google.com/spreadsheets/d/11WAOBdGdNSyJu9dSsifrJWiinbhRfmxaP7jPBkudS4M/edit?resourcekey=&gid=2114034694#gid=2114034694
+
 <img width="638" height="406" alt="image (6)" src="https://github.com/user-attachments/assets/0b522b9d-58ae-43a5-836f-9e04c8bee355" />
+<img width="649" height="852" alt="image" src="https://github.com/user-attachments/assets/05d0eb74-2fea-4fca-afb4-3e1c8c0041e9" />
+
