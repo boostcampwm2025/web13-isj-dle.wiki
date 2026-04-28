@@ -1,6 +1,6 @@
-## 1. 테스트 개요
+## 1. 최종 테스트 개요
 
-- **테스트 일시**: 2026.01.29
+- **최종 테스트 일시**: 2026.01.29
 - **참여 인원**: 약 30명 내외 (Web / iOS 캠퍼 혼합)
 - **사용 목적**
     - 팀 회의
@@ -120,4 +120,8 @@ https://docs.google.com/spreadsheets/d/11WAOBdGdNSyJu9dSsifrJWiinbhRfmxaP7jPBkud
 
 <img width="638" height="406" alt="image (6)" src="https://github.com/user-attachments/assets/0b522b9d-58ae-43a5-836f-9e04c8bee355" />
 <img width="649" height="852" alt="image" src="https://github.com/user-attachments/assets/05d0eb74-2fea-4fca-afb4-3e1c8c0041e9" />
+
+### 모집 활동
+<img width="615" height="484" alt="image" src="https://github.com/user-attachments/assets/c101c0b6-8c36-4c51-93d6-d0c3bf2412b7" />
+<img width="862" height="171" alt="스크린샷 2026-04-28 160555" src="https://github.com/user-attachments/assets/55c16074-f048-4671-b813-58e652076c40" />
 
