@@ -206,11 +206,9 @@ const fileText = ydoc.getText(`file-${fileName}`);
 
 파일을 "삭제"하는 기능을 검토하다가 이상한 것을 발견했다. 파일을 지워도 `ydoc.share.size`가 줄지 않는 것이었다. `ydoc.share`를 콘솔에서 확인해보니 `Map` 객체였고, `ydoc.share.delete('file-${name}')`을 시도했더니 **그런 메서드가 없다**는 것을 알게 됐다.
 
-Yjs GitHub Issue([yjs/yjs#438](https://github.com/yjs/yjs/issues/438))에서 dmonad(Yjs 저자)가 확인한 내용:
-
-> "Named types are permanent by design. The name itself is a reference that cannot be GC'd"
-
-"permanent by design" - 이 표현이 핵심이다. root에 등록된 shared type은 Y.Doc의 lifetime 동안 절대 삭제되지 않는다. yjs/yjs#535에서도 동일한 내용이 확인됐다: "root-level types cannot be garbage collected because their name is part of the shared state."
+root에 등록된 shared type은 Y.Doc의 lifetime 동안 절대 삭제되지 않는다.
+`src/utils/Doc.js`의 `get()` 메서드는 `setIfUndefined`로 share 맵에 타입을 등록하며,
+이를 제거하는 API는 존재하지 않는다.
 
 즉, 파일마다 root Y.Text를 등록하는 구조에서는:
 - 파일을 "삭제"해도 Y.Text 자체는 share에 남는다
