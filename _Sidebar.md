@@ -44,6 +44,9 @@
 ### FSD
 * [[FSD 정리]]
 
+### Yjs
+* [[Yjs 문서 크기 비선형 증가와 GC 조건 심층 분석]]
+
 
 ## 👏🏻 주차별 데모 자료
 * [2주차 데모자료](https://drive.google.com/file/d/1LQ1P-vEqZn0Wx5ZghTap3nL29BXJRsD8/view?usp=sharing)
