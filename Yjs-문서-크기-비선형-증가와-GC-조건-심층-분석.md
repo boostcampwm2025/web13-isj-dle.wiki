@@ -554,4 +554,3 @@ Yjs를 쓸 때 가장 중요한 설계 원칙:
 - y-websocket: https://github.com/yjs/y-websocket
   - `bin/utils.js` - WSSharedDoc 및 docs Map
 - Hocuspocus: https://tiptap.dev/docs/hocuspocus/introduction
-- Yjs CRDT 논문: https://github.com/dmonad/crdt-benchmarks (성능 벤치마크 참고)
