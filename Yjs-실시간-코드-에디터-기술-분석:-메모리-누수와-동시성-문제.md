@@ -404,7 +404,7 @@ new MonacoBinding(ytext, model, new Set([editor]), awareness); // 동일하게 �
 
 **측정 방법 1: `Y.encodeStateAsUpdate` 크기 변화 추적**
 
-파일 생성/삭제 사이클을 10회 반복하며 문서 크기를 콘솔에 기록했다.
+파일 생성/삭제 사이클을 5회 반복하며 문서 크기를 콘솔에 기록했다.
 
 ```javascript
 // 콘솔에서 실행한 측정 스크립트
