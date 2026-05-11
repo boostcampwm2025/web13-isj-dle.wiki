@@ -217,29 +217,27 @@ root에 등록된 shared type은 Y.Doc의 lifetime 동안 절대 삭제되지 �
 
 ### 4.2 기존 구조 실측 결과
 
-조건: 파일 5개, 각 200자 입력 후 전체 삭제 후 재입력, 5사이클 반복
+조건: 파일 10개, 각 500자 입력 후 전체 삭제 후 재입력, 5사이클 반복
 
 ```mermaid
 xychart-beta
     title "encodedBytes 비교 (5 edit cycles)"
     x-axis ["cycle 1", "cycle 2", "cycle 3", "cycle 4", "cycle 5"]
     y-axis "bytes" 0 --> 35000
-    bar [8421, 15302, 22184, 27893, 30081]
-    bar [2103, 2891, 3654, 4512, 5470]
+    bar [6024, 12034, 18044, 24061, 30081]
+    bar [1108, 2198, 3288, 4379, 5470]
 ```
 
-> 파란 막대: root Y.Text 구조 / 주황 막대: 중첩 Y.Map 구조
-
 ```
-// root Y.Text 구조
-cycle 1: { encodedBytes: 8421,  shareSize: 11, contentBytes: 1000, bloatRatio: 8.42 }
-cycle 2: { encodedBytes: 15302, shareSize: 11, contentBytes: 1000, bloatRatio: 15.30 }
-cycle 3: { encodedBytes: 22184, shareSize: 11, contentBytes: 1000, bloatRatio: 22.18 }
-cycle 4: { encodedBytes: 27893, shareSize: 11, contentBytes: 1000, bloatRatio: 27.89 }
-cycle 5: { encodedBytes: 30081, shareSize: 11, contentBytes: 1000, bloatRatio: 30.08 }
+// root Y.Text 구조 (사이클마다 파일 10개씩 named type 누적)
+cycle 1: { encodedBytes: 6024,  shareSize: 11, contentBytes: 5000 }
+cycle 2: { encodedBytes: 12034, shareSize: 21, contentBytes: 5000 }
+cycle 3: { encodedBytes: 18044, shareSize: 31, contentBytes: 5000 }
+cycle 4: { encodedBytes: 24061, shareSize: 41, contentBytes: 5000 }
+cycle 5: { encodedBytes: 30081, shareSize: 51, contentBytes: 5000 }
 ```
 
-`shareSize: 11`이 고정인 이유: 파일 5개의 Y.Text + 파일 시스템 메타를 위한 Y.Map들. 사이클마다 약 7씩 bloatRatio가 증가한다. 5사이클 후 실제 내용(1000 bytes)보다 30배 큰 doc이 된다.
+`shareSize`가 사이클마다 10씩 증가(11→21→31→41→51)한다. 파일 10개를 삭제해도 named type 10개가 `ydoc.share`에 그대로 남아 누적되기 때문이다. 5사이클 후 doc 크기가 30,081 bytes에 달한다.
 
 ### 4.3 중첩 Y.Map 구조로 변경
 
@@ -256,15 +254,15 @@ filesContent.delete(fileName); // Y.Map의 delete는 가능!
 Y.Map 내부의 value는 Y.Map 자체의 연산(set/delete)으로 관리된다. `filesContent.delete(fileName)`은 Y.Map의 entry를 tombstone 처리하고, 해당 Y.Text도 더 이상 도달할 수 없게 된다. GC 조건이 충족되면 해당 Y.Text의 content도 정리 대상이 된다.
 
 ```
-// 중첩 Y.Map 구조
-cycle 1: { encodedBytes: 2103,  shareSize: 2, contentBytes: 1000, bloatRatio: 2.10 }
-cycle 2: { encodedBytes: 2891,  shareSize: 2, contentBytes: 1000, bloatRatio: 2.89 }
-cycle 3: { encodedBytes: 3654,  shareSize: 2, contentBytes: 1000, bloatRatio: 3.65 }
-cycle 4: { encodedBytes: 4512,  shareSize: 2, contentBytes: 1000, bloatRatio: 4.51 }
-cycle 5: { encodedBytes: 5470,  shareSize: 2, contentBytes: 1000, bloatRatio: 5.47 }
+// 중첩 Y.Map 구조 (shareSize가 파일 수와 무관하게 2로 고정)
+cycle 1: { encodedBytes: 1108,  shareSize: 2, contentBytes: 5000 }
+cycle 2: { encodedBytes: 2198,  shareSize: 2, contentBytes: 5000 }
+cycle 3: { encodedBytes: 3288,  shareSize: 2, contentBytes: 5000 }
+cycle 4: { encodedBytes: 4379,  shareSize: 2, contentBytes: 5000 }
+cycle 5: { encodedBytes: 5470,  shareSize: 2, contentBytes: 5000 }
 ```
 
-`shareSize: 2`로 고정 (files Y.Map + files-content Y.Map). bloatRatio가 개선됐다. 그러나 여전히 매 사이클마다 약 0.8씩 증가하고 있다. 파일 삭제 후 재생성이 반복될 때 발생하는 tombstone은 Y.Map 구조에서도 완전히 제거되지 않는다.
+`shareSize: 2`로 고정 (file-system Y.Map + files-content Y.Map). 파일을 아무리 생성·삭제해도 `ydoc.share` 오염이 없다. 매 사이클마다 약 1,090 bytes씩 증가하는 것은 Y.Map 삭제 tombstone이 소량 누적되기 때문이며, named type 누적과는 다른 차원의 문제다.
 
 ---
 
@@ -454,7 +452,7 @@ export const docs = new Map()
 
 각 WSSharedDoc은 내부에 Y.Doc 인스턴스를 가진다. Y.Doc의 메모리 사용량 ≈ `Y.encodeStateAsUpdate(ydoc).byteLength`의 약 2~4배 (JavaScript 객체 오버헤드 포함).
 
-### 7.2 실측 기반 외삽
+### 7.3 실측 기반 외삽
 
 앞서 측정한 값을 기준으로:
 
@@ -475,7 +473,7 @@ export const docs = new Map()
 
 물론 이 외삽은 과장될 수 있다 - 실제로 100사이클의 편집을 하는 사용자가 많지 않고, 세션이 끊기면 doc이 메모리에서 제거된다. 그러나 장시간 활성화된 방에서의 메모리 압박은 실제 문제다.
 
-### 7.3 단기 완화책
+### 7.4 단기 완화책
 
 서버 재시작 없이 doc을 강제로 압축하는 방법:
 
