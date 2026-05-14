@@ -66,9 +66,9 @@ P2P 구조에서 N명이 서로 연결하려면 `N*(N-1)/2`개의 연결이 필�
 검토 대상:
 1. Pure WebRTC (직접 구현)
 2. mediasoup (오픈소스 SFU)
-3. LiveKit (오픈소스 + 클라우드)
+3. OpenVidu (오픈소스 화상회의 플랫폼)
+4. LiveKit (오픈소스 + 클라우드)
 ```
-
 ### 2.2 Pure WebRTC 직접 구현
 
 **검토 근거**: 외부 서비스 의존 없음, 비용 0원
@@ -115,6 +115,65 @@ NCP 인스턴스는 1 vCPU였다. Worker를 하나밖에 못 띄우고, 거기�
 - mediasoup GitHub 이슈들에서 저사양 서버 환경에서 패킷 드랍 문제가 자주 언급된다.
 
 **결론**: 서버 스펙 미충족, 구현 난이도 과도.
+
+---
+
+### 2.4 OpenVidu (오픈소스 화상회의 플랫폼)
+
+**검토 근거**: 오픈소스, SFU 내장, WebRTC 관련 기능 통합 제공
+
+**OpenVidu가 제공하는 것**:
+
+OpenVidu는 WebRTC 미디어 서버, 시그널링, TURN/STUN, 녹화, 모니터링을 한 덩어리로 묶은 올인원 화상회의 플랫폼이다. Community 버전은 무료이며 Docker Compose로 실행 가능하다.
+
+```
+OpenVidu Community 구성:
+├── WebRTC SFU (미디어 서버)
+├── Signaling 서버
+├── TURN/STUN 서버
+├── 녹화 (Egress)
+└── 모니터링 대시보드
+```
+
+**포기 이유 1: Community 버전 구조적 한계**
+
+[OpenVidu Deployment Types](https://openvidu.io/latest/docs/self-hosting/deployment-types/) 문서 기준:
+
+- **Single Node만 지원**: 서버 1대에서만 동작. 사용자가 늘면 스케일아웃 불가
+- **Docker Compose 구조 고정**: 내부 미디어 서버 로직 수정 불가
+- **"회의(Session) 중심" 설계**: 사용자가 Session에 명시적으로 `join()` / `leave()` 해야 연결이 성립
+
+**포기 이유 2: Moyo 서비스 구조와 아키텍처적 불일치**
+
+Moyo의 핵심 요구사항: 아바타 이동과 근접도에 따른 자동 연결/해제. 기술 요건으로 번역하면 "미디어 연결을 코드로 동적으로 제어할 수 있어야 한다".
+
+OpenVidu의 전제는 이와 반대다:
+
+```
+OpenVidu 전제 (명시적 join/leave)       Moyo 요구사항 (동적 연결)
+─────────────────────────────────────   ─────────────────────────────────
+session.join()   ←  명시적 사용자 액션   아바타 이동 → 자동 연결
+session.leave()  ←  명시적 사용자 액션   경계 이탈   → 자동 해제
+                                         (사용자 액션 없음)
+```
+
+아바타가 이동할 때마다 연결을 바꾸려면 OpenVidu 의도 밖의 우회 코드가 계속 필요하다. 결과적으로 "서비스 로직 vs OpenVidu 회피 로직"이 뒤엉기는 구조가 된다.
+
+**포기 이유 3: OpenVidu는 내부적으로 LiveKit 기반**
+
+OpenVidu 공식 문서에 다음과 같이 명시되어 있다:
+
+> "OpenVidu provides a **custom LiveKit distribution**"
+
+OpenVidu의 미디어 엔진이 LiveKit이라는 의미다. OpenVidu를 쓰는 것은 LiveKit 위에 "회의 중심" 제약을 씌운 완제품을 쓰는 것과 같다. OpenVidu로는 불가능한 커스터마이징을 LiveKit으로는 직접 API로 제어할 수 있다.
+
+```
+mediasoup     : 완전한 제어, 높은 구현 난이도
+OpenVidu      : LiveKit 기반 + 회의 중심 제약 추가
+LiveKit       : 프로그래머블 API, 중간 난이도  ← 선택
+```
+
+**결론**: 서비스 구조와 구조적으로 불일치. OpenVidu가 내부적으로 LiveKit 기반이라면 제약이 추가된 OpenVidu 대신 LiveKit을 직접 사용하는 것이 합리적이다.
 
 ---
 
