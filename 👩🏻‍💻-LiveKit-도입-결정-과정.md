@@ -183,7 +183,7 @@ LiveKit       : 프로그래머블 API, 중간 난이도  ← 선택
 
 **공식 문서**: [LiveKit Self-Hosting Guide](https://docs.livekit.io/home/self-hosting/local/)
 
-LiveKit은 Apache 2.0 라이선스 오픈소스다. `livekit/livekit` GitHub 레포를 클론하거나 Docker 이미지를 받아 직접 서버를 운영할 수 있다. 핵심은 **개발 중에는 로컬에서 공짜로 쓰고, 배포 시에만 클라우드 플랜으로 전환할 수 있다**는 유연성이었다.
+LiveKit은 Apache 2.0 라이선스 오픈소스다. `livekit/livekit` GitHub 레포를 클론하거나 Docker 이미지를 받아 직접 서버를 운영할 수 있다. 핵심은 **개발 중에는 로컬에서 무료로 쓰고, 배포 시에만 클라우드 플랜으로 전환할 수 있다**는 유연성이었다.
 
 ```bash
 # 로컬 개발 시 Docker로 LiveKit 서버 실행 (개발 모드 = 인증 없이 동작)
